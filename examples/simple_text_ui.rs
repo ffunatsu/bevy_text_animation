@@ -13,19 +13,19 @@ fn main() {
         .run();
 }
 
-fn setup(
-    mut commands: Commands,
-) {
+fn setup(mut commands: Commands) {
     commands.spawn(Camera2d::default());
 
-    commands.spawn((
-        Text::new(""),
-        TextFont {
-            font_size: 60.0,
-            ..default()
-        },
-        TextColor(Color::WHITE),
-    )).insert(TextSimpleAnimator::new("Hello, World!", 8.0));
+    commands
+        .spawn((
+            Text::new(""),
+            TextFont {
+                font_size: FontSize::Px(60.0),
+                ..default()
+            },
+            TextColor(Color::WHITE),
+        ))
+        .insert(TextSimpleAnimator::new("Hello, World!", 8.0));
 }
 
 fn key_handler(
@@ -39,10 +39,11 @@ fn key_handler(
     }
 }
 
-fn event_handler(
-    mut events: MessageReader<TextAnimationFinished>,
-) {
+fn event_handler(mut events: MessageReader<TextAnimationFinished>) {
     for event in events.read() {
-        println!("Text Animation finished for entity (id: {:?})", event.entity);
+        println!(
+            "Text Animation finished for entity (id: {:?})",
+            event.entity
+        );
     }
 }

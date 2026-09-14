@@ -15,6 +15,7 @@ see [examples](examples) for usage.
 
 | bevy | bevy_text_animation |
 |------|---------------------|
+| 0.19 | 0.7                 |
 | 0.18 | 0.6                 |
 | 0.17 | 0.5                 |
 | 0.16 | 0.4                 |
@@ -48,7 +49,7 @@ fn setup(
     commands.spawn((
         Text2d::new(""),
         TextFont {
-            font_size: 60.0,
+            font_size: FontSize::Px(60.0),
             ..default()
         },
         TextColor(Color::WHITE),
